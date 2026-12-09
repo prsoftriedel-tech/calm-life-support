@@ -52,8 +52,22 @@
 
   <h2>Mehr Beispiele im Calm-Life-E-Book</h2>
   <p>Das E-Book von P. Riedel enthält zwölf Alltagslösungen und acht Vorlagen. Das ausfüllbare Arbeitsheft ist dabei.</p>
-  <div class="actions"><a class="button" href="https://payhip.com/b/BWS5l?utm_source=calmlife_website&amp;utm_medium=referral&amp;utm_campaign=calmlife_buch_2026&amp;utm_content=paperwork_guide_de">Deutsches E-Book bei Payhip</a><a class="minor" href="/#ebook">Weitere Buchausgaben</a></div>
+  <div class="actions"><a id="book-link" class="button" href="https://payhip.com/b/BWS5l?utm_source=calmlife_website&amp;utm_medium=referral&amp;utm_campaign=calmlife_buch_2026&amp;utm_content=paperwork_guide_de">Deutsches E-Book bei Payhip</a><a class="minor" href="/#ebook">Weitere Buchausgaben</a></div>
 </main>
 <footer><div class="wrap"><a href="/">Calm Life</a><a href="/support/">Hilfe &amp; Kontakt</a><a href="https://de.pinterest.com/prsoftriedel/">Calm Life auf Pinterest</a></div></footer>
+<script>
+  const campaign = new URLSearchParams(location.search);
+  const channel = campaign.get('utm_source');
+  if (campaign.get('utm_campaign') === 'erster_brief_dez26' &&
+      ['instagram', 'facebook', 'pinterest', 'facebook_gruppen'].includes(channel)) {
+    const link = document.getElementById('book-link');
+    const destination = new URL(link.href);
+    destination.searchParams.set('utm_source', channel);
+    destination.searchParams.set('utm_medium', 'organic_social');
+    destination.searchParams.set('utm_campaign', 'erster_brief_dez26');
+    destination.searchParams.set('utm_content', 'arbeitsblatt');
+    link.href = destination.href;
+  }
+</script>
 </body>
 </html>
